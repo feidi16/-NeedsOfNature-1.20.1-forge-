@@ -1,0 +1,97 @@
+needs of nature — 1.20.1 Forge 移植版
+=====================================
+
+原作者：L1Z0（原版 NeedsOfNature 1.3.1 / Animation Director 1.3.1）
+1.20.1 移植与中文化：feidi16
+原始发布页：Minecraft Needs of Nature
+
+本仓库为非官方移植，不代表原作者。使用与再分发请遵守原发布页许可、平台规则及当地法律。
+不保证任何稳定性：本移植代码由 AI 生成（0 人工编写），请务必备份存档。
+
+依赖必要性：
+  必需 = Minecraft 1.20.1 / Forge 47.3.0+ / Java 17
+          needsofnature-1.6.2-r1+1.20.1-all.jar
+          geckolib-forge-1.20.1-4.8.6.jar
+          needs_of_nature_default_packv1.6.2-1.20.1.zip
+  可选 = curios-forge-5.14.1+1.20.1.jar（饰品槽，缺失仅饰品功能不可用）
+构建版本：port-1.20.1-b186
+适用版本：Minecraft 1.20.1 + Forge（47.3.0 及以上，实测 47.4.29）
+需要 Java：17
+
+
+一、安装（客户端 / 单人）
+-------------------------
+1. 安装 Forge 1.20.1
+2. 把 mods 文件夹里的 3 个 jar 全部放进 .minecraft/mods/
+     needsofnature-1.6.2-r1+1.20.1-all.jar
+     geckolib-forge-1.20.1-4.8.6.jar
+     curios-forge-5.14.1+1.20.1.jar
+3. 把 needsofnature 文件夹整个放到 .minecraft/ 下（和 mods 同级）
+     即：.minecraft/needsofnature/needs_of_nature_default_packv1.6.2-1.20.1.zip
+4. 启动游戏（无需任何 JVM 参数）
+
+目录结构示例：
+    .minecraft/
+      mods/
+        needsofnature-1.6.2-r1+1.20.1-all.jar
+        geckolib-forge-1.20.1-4.8.6.jar
+        curios-forge-5.14.1+1.20.1.jar
+      needsofnature/
+        needs_of_nature_default_packv1.6.2-1.20.1.zip
+
+
+二、安装（服务器）
+-----------------
+1. 服务端同样需要：Forge 1.20.1 服务端
+2. 服务器根目录建 mods/，放同样 3 个 jar
+3. 服务器根目录建 needsofnature/，放数据包 zip
+4. 可选：把数据包再复制一份到 world/datapacks/（部分版本需要）
+5. 服务器 config/needsofnature.json 中建议：
+     "playerRequestMinEnergy": 0        // 否则双方都要攒够能量才能交互
+     "forceVanillaEntityTextures": true // 可选：避免 ETF 等材质包干扰生物皮肤
+
+
+三、常用命令（需要 OP）
+-----------------------
+    /needsofnature energy get
+    /needsofnature energy set <数值>
+    /needsofnature energy add <数值>
+    /needsofnature pregnancy ...
+    /needsofnature skin ...
+    /needsofnature getplayerinfo
+
+
+四、操作
+--------
+- 对准目标（玩家或生物）按 X 开始交互
+- 弹出动画列表后选择要播放的动画
+- 与玩家交互时，对方会收到同意界面，同意后双方同步播放
+- 动画期间双方朝向固定在开局方向，转动视角不会改变姿势
+
+
+五、可选的启动参数（一般不需要）
+-------------------------------
+    -Dnon.mob_gecko=false          关闭生物动画，改用原版模型
+    -Dnon.trace=true               输出完整诊断日志（排查问题用）
+    -Dnon.enable_cem=true          启用生成的 CEM 资源包（与 ETF 冲突，慎用）
+
+
+六、已知限制
+------------
+- 约 270 条配置界面文本未翻译（上游原版本身缺失中文）
+- 物品「铜粒」在 1.20.1 不存在，相关配方已改用铜锭
+- 不支持 Neoforge / Fabric / 1.21.x
+
+
+七、本版包含的移植修复（相对上游 1.21.1 版本）
+---------------------------------------------
+- GeckoLib 4.8.6 渲染管线签名适配（14 参数 renderRecursively），
+  修复生物动画期间部件隐形
+- 朝向系统改为开局快照冻结，修复动画期间跟随视角旋转
+- 双击模型（原版 + 替身同时渲染）修复
+- 设置界面文字位置、列表裁剪、滚动条位置修复
+- 配方 1.21 ingredient 格式转换修复（路径判断单复数）
+- 数据包版本层（pre_1_21_5）展开、CEM 移除、pack_format 15
+- 中文翻译补充（1377 条）
+- 玩家 × 玩家 联机交互动画完整可用
+
