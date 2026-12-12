@@ -13,6 +13,7 @@
 > 
 > [!WARNING]
 > **不保证任何稳定性。** 本移植的代码与改动由 **AI 生成（0 人工编写，甚至包括这个readme）**，未经过完整的回归测试，可能存在未发现的问题。
+> 近乎百分百确认初次加入整合包时会导致不可玩的问题，请自行适配
 > 使用前请务必备份存档与世界。
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-green.svg)](https://minecraft.net)
